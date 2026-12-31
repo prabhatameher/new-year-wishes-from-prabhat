@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027 — Wishes, Fireworks &amp; Keepsakes</title>
+  <meta name="description" content="A refined interactive New Year 2027 experience to share on WhatsApp and Instagram. Launch colourful fireworks across a fixed midnight sky, reveal your 2027 fortune ticket, let go of one 2026 habit, and create a minimal 2027 Bingo Story card." />
+
+  <!-- Open Graph / WhatsApp / Instagram Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Happy New Year 2027" />
+  <meta property="og:description" content="Launch colourful fireworks, uncover your 2027 fortune ticket, release one memory from 2026, and share your 2027 Story card." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Happy New Year 2027" />
+  <meta name="twitter:description" content="Interactive New Year 2027 celebration with fireworks, fortune ticket, and shareable Story cards." />
+  <meta name="twitter:image" content="assets/og-image.jpg" />
+  <meta name="theme-color" content="#080A10" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle fine-art film grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Soft midnight ambient lighting -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-blob blob-1"></span>
+    <span class="aurora-blob blob-2"></span>
+    <span class="aurora-blob blob-3"></span>
+  </div>
+
+  <!-- Fixed full-viewport colourful fireworks sky -->
+  <canvas id="sky-canvas" class="sky-canvas" aria-label="Interactive fireworks night sky. Tap anywhere to launch a firework."></canvas>
+
+  <!-- Subtle celebratory confetti overlay for milestones -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky minimal header with refined animated wishes -->
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand-mark" id="brand-mark" aria-label="New Year 2027 home">
+      <svg class="brand-spark brand-spark-left" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+      </svg>
+      <span class="brand-text-wrap">
+        <span class="brand-text" id="header-wish-text">Happy New Year 2027</span>
+      </span>
+      <svg class="brand-spark brand-spark-right" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3L13.7 10.3L21 12L13.7 13.7L12 21L10.3 13.7L3 12L10.3 10.3L12 3Z"/>
+      </svg>
+    </a>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="sound-toggle" aria-label="Toggle sound effects" aria-pressed="false" title="Sound off">
+        <svg class="icon-svg" id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg class="icon-svg hidden" id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span class="btn-label-desktop" id="sound-label">Sound</span>
+      </button>
+      <a href="#share" class="header-share-btn" id="header-share-link">Share</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: Hero & Midnight Countdown -->
+    <section class="hero" id="hero-section" aria-label="New Year 2027 countdown and fireworks">
+      <div class="hero-content">
+        <p class="personal-note hidden" id="personal-note" role="status"></p>
+
+        <p class="eyebrow" id="hero-eyebrow">HAPPY NEW YEAR &middot; 2027</p>
+        <h1 class="hero-title" id="hero-title">
+          Here&rsquo;s to an<br />
+          <em>extraordinary</em> 2027
+        </h1>
+        <p class="hero-subtitle" id="hero-subtitle">
+          May the year ahead bring clarity, warmth, and meaningful momentum. Use the floating starburst button to light the sky anytime, or explore the keepsake cards below.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-gold" id="btn-launch-salvo">
+            <span>Launch Fireworks</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+            </svg>
+          </button>
+          <a href="#card" class="btn btn-ghost" id="btn-jump-card">Compose a Greeting Card</a>
+        </div>
+
+        <p class="sky-counter" id="sky-counter">
+          <span id="fireworks-count">0</span> fireworks launched tonight
+        </p>
+      </div>
+
+      <a href="#fortune" class="scroll-cue" aria-label="Scroll to interactive sections">
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- Fixed floating fireworks button -->
+    <button type="button" class="fab-fireworks" id="fab-fireworks" aria-label="Launch fireworks" title="Launch fireworks">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="fab-icon" aria-hidden="true">
+        <path d="M12 2L14.1 9.4L21.5 11.5L14.1 13.6L12 21L9.9 13.6L2.5 11.5L9.9 9.4L12 2Z"/>
+        <circle cx="19.5" cy="4.5" r="1.5"/>
+        <circle cx="4.5" cy="19.5" r="1.2"/>
+      </svg>
+    </button>
+
+    <!-- Minimal Chapter Navigation -->
+    <nav class="chapter-nav" aria-label="Sections">
+      <a href="#fortune" class="chapter-link" id="nav-fortune">01 &nbsp;Fortune</a>
+      <a href="#burn" class="chapter-link" id="nav-burn">02 &nbsp;Release</a>
+      <a href="#card" class="chapter-link" id="nav-card">03 &nbsp;Greeting Card</a>
+      <a href="#bingo" class="chapter-link" id="nav-bingo">04 &nbsp;2027 Bingo</a>
+      <a href="#word" class="chapter-link" id="nav-word">05 &nbsp;Word of 2027</a>
+      <a href="#toast" class="chapter-link" id="nav-toast">06 &nbsp;Toast &amp; Share</a>
+    </nav>
+
+    <!-- SECTION 2: Brushed-Gold Fortune Ticket -->
+    <section class="section reveal-on-scroll" id="fortune" aria-labelledby="fortune-heading">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="section-num">01 / FORTUNE</span>
+          <h2 id="fortune-heading">Scratch your 2027 ticket</h2>
+          <p class="section-desc">
+            Choose a focus area, then brush away the champagne gold foil to uncover your forecast for the year ahead.
+          </p>
+        </div>
+
+        <div class="deck-tabs" role="tablist" aria-label="Fortune category" id="fortune-tabs">
+          <button type="button" class="deck-tab active" role="tab" aria-selected="true" data-fcat="all">All</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-fcat="career">Career &amp; Wealth</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-fcat="life">Travel &amp; Life</button>
+        </div>
+
+        <div class="ticket-shell" id="ticket-shell">
+          <div class="ticket-notch ticket-notch-left" aria-hidden="true"></div>
+          <div class="ticket-notch ticket-notch-right" aria-hidden="true"></div>
+
+          <div class="ticket-inner">
+            <div class="ticket-meta-row">
+              <span class="mono-tag" id="ticket-serial">NO. 2027-4812</span>
+              <span class="mono-tag">ADMIT ONE &middot; 2027</span>
+            </div>
+
+            <div class="scratch-stage" id="scratch-stage">
+              <div class="fortune-reveal" id="fortune-reveal">
+                <p class="fortune-kicker" id="fortune-kicker">PLOT TWIST</p>
+                <p class="fortune-text" id="fortune-text">
+                  You finally book the trip you kept calling &ldquo;maybe next year&rdquo; &mdash; and it resets your entire perspective.
+                </p>
+                <div class="fortune-stats">
+                  <div class="fortune-stat">
+                    <span class="stat-label">Theme</span>
+                    <span class="stat-value" id="fortune-vibe">Passport Gold</span>
+                  </div>
+                  <div class="fortune-stat">
+                    <span class="stat-label">Forecast</span>
+                    <span class="stat-value" id="fortune-luck">96%</span>
+                  </div>
+                </div>
+              </div>
+
+              <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Scratch this gold foil to reveal your 2027 fortune"></canvas>
+            </div>
+
+            <div class="ticket-footer-row">
+              <span class="scratch-progress" id="scratch-status">Scratch to reveal &mdash; 0%</span>
+              <button type="button" class="text-btn" id="btn-reveal-all">Reveal now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-actions">
+          <button type="button" class="btn btn-ghost" id="btn-new-fortune">New Ticket</button>
+          <button type="button" class="btn btn-gold" id="btn-save-fortune-story">Save Story Card</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line" aria-hidden="true"><span></span></div>
+
+    <!-- SECTION 3: Release 2026 -->
+    <section class="section reveal-on-scroll" id="burn" aria-labelledby="burn-heading">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="section-num">02 / CLEAN SLATE</span>
+          <h2 id="burn-heading">Leave one thing in 2026</h2>
+          <p class="section-desc">
+            Name a habit, distraction, or old narrative you are done carrying forward. Release it into embers before the new year begins.
+          </p>
+        </div>
+
+        <div class="burn-stage">
+          <div class="burn-card" id="burn-card">
+            <canvas id="ember-canvas" class="ember-canvas" aria-hidden="true"></canvas>
+            <div class="burn-card-content" id="burn-card-content">
+              <label for="burn-input" class="burn-label">LEFT BEHIND IN 2026</label>
+              <textarea
+                id="burn-input"
+                class="burn-textarea"
+                rows="3"
+                maxlength="120"
+                placeholder="Write something you are ready to let go of..."
+              ></textarea>
+
+              <div class="burn-chips" aria-label="Suggestions">
+                <button type="button" class="chip" data-burn="Late-night doomscrolling">Late-night doomscrolling</button>
+                <button type="button" class="chip" data-burn="Overthinking replies">Overthinking replies</button>
+                <button type="button" class="chip" data-burn="Unused subscriptions">Unused subscriptions</button>
+                <button type="button" class="chip" data-burn="Saying yes out of guilt">Saying yes out of guilt</button>
+                <button type="button" class="chip" data-burn="Comparing timelines">Comparing timelines</button>
+                <button type="button" class="chip" data-burn="Checking email after 9 PM">Work email after 9 PM</button>
+                <button type="button" class="chip" data-burn="Waiting for the right moment">Waiting for permission</button>
+              </div>
+            </div>
+
+            <div class="burn-result hidden" id="burn-result" aria-live="polite">
+              <svg class="burn-done-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+              </svg>
+              <p class="burn-result-title" id="burn-result-title">Released into embers.</p>
+              <p class="burn-result-sub" id="burn-result-sub">2027 has no room reserved for that.</p>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-burn-another">Release another</button>
+            </div>
+          </div>
+
+          <div class="burn-footer">
+            <button type="button" class="btn btn-copper" id="btn-ignite">
+              <span>Release into Embers</span>
+            </button>
+            <p class="burn-meta" id="burn-counter">0 items released</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line" aria-hidden="true"><span></span></div>
+
+    <!-- SECTION 4: Bespoke 2027 Greeting Card Creator -->
+    <section class="section reveal-on-scroll" id="card" aria-labelledby="card-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03 / GREETING CARD</span>
+          <h2 id="card-heading">Compose a 2027 card</h2>
+          <p class="section-desc">
+            Select a tone, choose an accent finish, and download a portrait keepsake card ready to send on WhatsApp or Instagram.
+          </p>
+        </div>
+
+        <div class="deck-tabs" role="tablist" aria-label="Message tone" id="tone-tabs">
+          <button type="button" class="deck-tab active" role="tab" aria-selected="true" data-tone="warm">Warm</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-tone="ambitious">Ambitious</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-tone="gratitude">Gratitude</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-tone="witty">Witty</button>
+        </div>
+
+        <div class="card-studio">
+          <div class="greeting-preview accent-gold" id="greeting-preview">
+            <div class="greeting-border">
+              <span class="mono-tag greeting-kicker" id="greeting-kicker">NEW YEAR&rsquo;S NOTE &middot; 2027</span>
+              <p class="greeting-to" id="greeting-to">To someone worth celebrating,</p>
+              <p class="greeting-body" id="greeting-body">
+                Wishing you a year defined by calm mornings, meaningful conversations, and milestones that genuinely feel like yours.
+              </p>
+              <div class="greeting-sign-row">
+                <span class="greeting-word-tag" id="greeting-word-tag">INTENTION: CLARITY</span>
+                <span class="greeting-from" id="greeting-from">Warmly, &mdash;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-controls">
+            <label for="card-to" class="control-label">Recipient (optional)</label>
+            <input type="text" id="card-to" class="text-input" maxlength="32" placeholder="Friend, team, or family" />
+
+            <label for="card-message" class="control-label">Custom message</label>
+            <textarea id="card-message" class="burn-textarea" rows="3" maxlength="200" placeholder="Write your own note or pick a tone above..."></textarea>
+
+            <div class="swatch-row">
+              <span class="control-label" style="margin:0;">Card finish</span>
+              <div class="swatches" role="group" aria-label="Card color finish">
+                <button type="button" class="swatch active" data-accent="gold" style="--sw:#dfb971" aria-label="Champagne gold"></button>
+                <button type="button" class="swatch" data-accent="copper" style="--sw:#cf6f5e" aria-label="Rose copper"></button>
+                <button type="button" class="swatch" data-accent="sapphire" style="--sw:#6aa8d6" aria-label="Sapphire"></button>
+                <button type="button" class="swatch" data-accent="emerald" style="--sw:#52b788" aria-label="Emerald"></button>
+                <button type="button" class="swatch" data-accent="amethyst" style="--sw:#a288d6" aria-label="Amethyst"></button>
+              </div>
+            </div>
+
+            <div class="section-actions" style="justify-content:flex-start; margin-top:8px;">
+              <button type="button" class="btn btn-gold" id="btn-download-greeting">Download Card PNG</button>
+              <button type="button" class="btn btn-ghost" id="btn-shuffle-note">Shuffle Line</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line" aria-hidden="true"><span></span></div>
+
+    <!-- SECTION 5: Minimal 2027 Bingo (5 Decks) -->
+    <section class="section reveal-on-scroll" id="bingo" aria-labelledby="bingo-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04 / KEEPSAKE</span>
+          <h2 id="bingo-heading">2027 Bingo</h2>
+          <p class="section-desc">
+            Select your predictions across five curated decks, then export a 9:16 portrait card formatted for Instagram Stories and WhatsApp Status.
+          </p>
+        </div>
+
+        <div class="deck-tabs" role="tablist" aria-label="Bingo deck">
+          <button type="button" class="deck-tab active" role="tab" aria-selected="true" data-deck="main" id="tab-main">Ambition</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck="career" id="tab-career">Career &amp; Craft</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck="travel" id="tab-travel">Travel &amp; Culture</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck="chaos" id="tab-chaos">Spontaneous</button>
+          <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck="soft" id="tab-soft">Balance</button>
+        </div>
+
+        <div class="bingo-board-wrap">
+          <div class="bingo-grid" id="bingo-grid" role="group" aria-label="3 by 3 2027 Bingo grid"></div>
+          <p class="bingo-status" id="bingo-status" aria-live="polite">
+            0 / 9 marked &middot; Complete a line for a celebratory salvo
+          </p>
+        </div>
+
+        <div class="section-actions">
+          <button type="button" class="btn btn-ghost" id="btn-clear-bingo">Reset</button>
+          <button type="button" class="btn btn-gold" id="btn-download-bingo">Download 9:16 Story PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line" aria-hidden="true"><span></span></div>
+
+    <!-- SECTION 6: Word of 2027 Selector -->
+    <section class="section reveal-on-scroll" id="word" aria-labelledby="word-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">05 / INTENTION</span>
+          <h2 id="word-heading">Choose your word for 2027</h2>
+          <p class="section-desc">
+            Select a single guiding theme. It subtly shifts the ambient lighting across the page and stamps onto your greeting card.
+          </p>
+        </div>
+
+        <div class="word-grid" id="word-grid" role="group" aria-label="Word of 2027 choices">
+          <button type="button" class="word-card active" data-word="Clarity" data-hue="#dfb971">
+            <span class="word-title">Clarity</span>
+            <span class="word-sub">Fewer distractions, sharper focus</span>
+          </button>
+          <button type="button" class="word-card" data-word="Momentum" data-hue="#cf6f5e">
+            <span class="word-title">Momentum</span>
+            <span class="word-sub">Consistent action over perfection</span>
+          </button>
+          <button type="button" class="word-card" data-word="Audacity" data-hue="#d17b9c">
+            <span class="word-title">Audacity</span>
+            <span class="word-sub">Ask bigger, move sooner</span>
+          </button>
+          <button type="button" class="word-card" data-word="Craft" data-hue="#6aa8d6">
+            <span class="word-title">Craft</span>
+            <span class="word-sub">Build work you stand behind</span>
+          </button>
+          <button type="button" class="word-card" data-word="Stillness" data-hue="#52b788">
+            <span class="word-title">Stillness</span>
+            <span class="word-sub">Protected rest and quiet mornings</span>
+          </button>
+          <button type="button" class="word-card" data-word="Freedom" data-hue="#a288d6">
+            <span class="word-title">Freedom</span>
+            <span class="word-sub">Time, travel, and unhurried days</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line" aria-hidden="true"><span></span></div>
+
+    <!-- SECTION 7: Toast & Share -->
+    <section class="section section-share reveal-on-scroll" id="toast" aria-labelledby="toast-heading">
+      <div class="container narrow">
+        <div class="toast-box">
+          <div class="clink-stage" id="clink-stage" aria-hidden="true">
+            <svg class="champagne-glass glass-left" viewBox="0 0 80 120" fill="none">
+              <path d="M24 14H56L52 54C50.8 66 44.8 72 40 72C35.2 72 29.2 66 28 54L24 14Z" stroke="#DFB971" stroke-width="2" fill="rgba(223,185,113,0.1)"/>
+              <path d="M26 30H54L52 53C51 64 45 70 40 70C35 70 29 64 28 53L26 30Z" fill="rgba(240,213,158,0.42)"/>
+              <line x1="40" y1="72" x2="40" y2="106" stroke="#DFB971" stroke-width="2"/>
+              <line x1="25" y1="106" x2="55" y2="106" stroke="#DFB971" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <svg class="clink-spark" id="clink-spark" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
+            </svg>
+            <svg class="champagne-glass glass-right" viewBox="0 0 80 120" fill="none">
+              <path d="M24 14H56L52 54C50.8 66 44.8 72 40 72C35.2 72 29.2 66 28 54L24 14Z" stroke="#DFB971" stroke-width="2" fill="rgba(223,185,113,0.1)"/>
+              <path d="M26 30H54L52 53C51 64 45 70 40 70C35 70 29 64 28 53L26 30Z" fill="rgba(240,213,158,0.42)"/>
+              <line x1="40" y1="72" x2="40" y2="106" stroke="#DFB971" stroke-width="2"/>
+              <line x1="25" y1="106" x2="55" y2="106" stroke="#DFB971" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 id="toast-heading">Raise a glass to 2027</h2>
+          <p class="section-desc" id="toast-message">
+            Tap to clink glasses and mark the turn of the year.
+          </p>
+          <button type="button" class="btn btn-gold" id="btn-cheers">
+            <span>Clink Glasses</span>
+          </button>
+          <p class="cheers-count" id="cheers-count">0 toasts raised</p>
+        </div>
+
+        <div class="share-panel" id="share">
+          <span class="section-num">04 / SHARE</span>
+          <h3>Personalize your link</h3>
+          <p class="section-desc">
+            Enter your name below. When friends open your link, the header, greeting, and Story cards will carry <strong>your name</strong>.
+          </p>
+
+          <div class="name-row">
+            <label for="sender-name" class="sr-only">Your name</label>
+            <input
+              type="text"
+              id="sender-name"
+              class="text-input"
+              maxlength="32"
+              placeholder="Your name"
+              autocomplete="given-name"
+            />
+            <button type="button" class="btn btn-ghost" id="btn-copy-link">Copy Link</button>
+          </div>
+
+          <p class="share-preview-url" id="share-preview-url"></p>
+
+          <div class="share-buttons">
+            <button type="button" class="btn btn-whatsapp" id="btn-whatsapp-share">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span>Share on WhatsApp</span>
+            </button>
+            <button type="button" class="btn btn-gold" id="btn-native-share">
+              <span>Share Link</span>
+            </button>
+          </div>
+          <p class="share-tip">
+            For Instagram, copy the link into a Story <em>Link Sticker</em> or Bio, or upload your exported 9:16 Fortune and Bingo cards.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Created by <strong>Prabhat</strong> &middot; New Year 2027</p>
+  </footer>
+
+  <!-- Subtle status notification -->
+  <div class="toast-notif" id="toast-notif" role="status" aria-live="polite"></div>
+
+  <!-- Hidden high-res canvas for generating 1080x1920 Story PNGs -->
+  <canvas id="export-canvas" width="1080" height="1920" class="hidden" aria-hidden="true"></canvas>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
