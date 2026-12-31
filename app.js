@@ -1313,7 +1313,7 @@
 
     ex.fillStyle = '#82889c';
     ex.font = '500 26px "JetBrains Mono", monospace';
-    ex.fillText(window.location.host || 'new-year-wishes-from-prabhat.vercel.app', 540, 1660);
+    ex.fillText(window.location.host || 'new-year-wishes-with-prabhat.vercel.app', 540, 1660);
 
     downloadExport('2027-fortune-story.png', 1080, 1920);
   });
@@ -1357,7 +1357,7 @@
     ex.textAlign = 'center';
     ex.fillStyle = '#82889c';
     ex.font = '500 20px "JetBrains Mono", monospace';
-    ex.fillText(window.location.host || 'new-year-wishes-from-prabhat.vercel.app', 540, 1255);
+    ex.fillText(window.location.host || 'new-year-wishes-with-prabhat.vercel.app', 540, 1255);
 
     downloadExport('2027-greeting-card.png', 1080, 1350);
   });
@@ -1410,7 +1410,7 @@
 
     ex.fillStyle = '#82889c';
     ex.font = '500 26px "JetBrains Mono", monospace';
-    ex.fillText(window.location.host || 'new-year-wishes-from-prabhat.vercel.app', 540, 1660);
+    ex.fillText(window.location.host || 'new-year-wishes-with-prabhat.vercel.app', 540, 1660);
 
     downloadExport(`2027-bingo-${activeDeck}.png`, 1080, 1920);
   });
